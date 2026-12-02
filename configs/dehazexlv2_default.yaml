@@ -1,0 +1,49 @@
+# Architecture and default inference settings for weights/dehazexlv2_RS_v0_0.pth.
+# This file only describes the released model. Training data paths are omitted.
+model:
+  in_channels: 3
+  out_channels: 3
+  dims: [80, 128, 256, 512]
+  depths: [3, 3, 6, 3]
+  num_heads: [2, 4, 8, 8]
+  window_size: 8
+  mlp_ratio: 3.0
+  drop_path_rate: 0.15
+
+  tiling:
+    tile_size: 256
+    halo: 32
+    padding_mode: reflect
+
+  interaction:
+    mid:
+      region_size: 8
+      context_dim: 256
+      window_size: 8
+      depth: 3
+      num_heads: 8
+      mlp_ratio: 2.0
+    global:
+      region_size: 8
+      context_dim: 384
+      depth: 3
+      num_heads: 8
+      mlp_ratio: 3.0
+
+  bottleneck:
+    mid_depth: 2
+    depth: 3
+    mid_expansion: 2.0
+    expansion: 2.0
+    kernel_sizes: [3, 5]
+
+  decoder:
+    depths: [2, 2, 3]
+
+inference:
+  tile_batch_size: 2
+  cache_device: cpu
+  pin_memory: false
+  blend_halo: true
+  blend_power: 2.0
+  amp: true

@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+outputs/
+weights/*.pth
+weights/*.partial
+*.partial
+.venv/
